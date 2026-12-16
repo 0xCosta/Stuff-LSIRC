@@ -1,0 +1,34 @@
+EPL1- DNS PRIMARIO - 192.168.57.60 - asi/2026pl
+EPL2- DNS SECUNDARIO - 192.168.57.70 - asi/2026pl
+EPL3- LVM, Email - 192.168.57.80 - asi/2026pl
+
+as maquinas já tem BIND, POSTFIX, DOVECOT, instalado mas não configurado
+
+1) Na maquina EPL3, configure o serviço de SSH de forma a reforçar a segurança do acesso remoto, garantindo que:
+- A autenticação de palvra-passe se encontra desativada, sendo permitida apenas a autenticação através de chaves publicas
+- O acesso remoto direto ao utilizador root se eocnontra desativado
+- Apenas os utilizadores asi e suporte podem estabelecer ligação remota a maquina
+- Demonstre que os utilizadores conseguem aceder remotamente e que um utilizador não autorizado não consegue estabelecer ligação SSH.
+
+2) Na maquina EPL3 configure o serviço cron para que o script /opt/scripts/relatório sistema.sh, executado pelo utilizador root, seja agendado de acordo com as seguintes condições:
+- Todos os domingos as 23:30
+- No primeiro dia de cada mês, as 02:15
+
+3) Considere que a empresa utiliza o domínio DNS infra.empresa.pt . Configure os serviços DNS primário (EPL1) e o secundário (EPL2), garantido que:
+- O servidor DNS primário, identificado por ns1.infra.empresa.pt, corresponde ao endereço de IP 192.168.57.60
+- O servidor DNS secundário, identificado por ns2.infra.empresa.pt, correponde ao enderco de IP 192.168.57.70
+- O nome srv.infra.empresa.pt corresponde ao endereço IP 192.168.57.80
+- O nome portal.infra.empresa.pt constitui um alias do nome srv.infra.empresa.pt
+- A zona contém os registos NS necessários para identificar os servidores DNS responsáveis pelo domínio
+- Configure a zona de DNS inversa correspondente á rede 192.168.57.0/24, garantido a resolução interna dos endereços de IP dos 3 servidores EPL1, EPL2 e EPL3
+
+4) Na máquina EPL3, configure o serviço de correio eletrônico postfix e dovecot, de forma a permitir o envio e a rececao de mensagens pelos utilizadores locais através dos protocolos SMTP, POP3, e IMAP, com autenticação TLS
+
+5) Para alojar os websites da empresa, na EPL3 crie um VolumeGroup chamado vgsite01 usando os discord /dev/sdb e /dev/sdc (~451MB cada) e configure os seguintes logical volumes. Garante que os mountpoints são estabelecidos no arranque do sistema.
+Logical volume- lv_site   Mountpoint- /site    Tamanho- 250MB
+Logical volume- lv_site_log   Mountpoint- /site/log   Tamanho- 250MB
+
+Obs.: Já existem 2 discos de ~451MB cada (/dev/sdb e /dev/sdc)
+
+5.1) Aumente o espaço do /site/log em 100MB
+5.2) Crie um VG chamado vgsite02 com um LV chamado lv_backup de 300MB montado em /site/backup. Se necessário, reduza o espaço de /site/log para acomodar
